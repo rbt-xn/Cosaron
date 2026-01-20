@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSARON</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root { --c: #ff0044; }
+        
+        body {
+            margin: 0;
+            background-color: #000000; /* Color de respaldo mientras carga */
+            /* Enlace directo a la imagen de Pinterest */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                              url('https://share.google/ujF6lW5pT7LTL8y3S');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        #input-container { 
+            text-align: center; 
+            z-index: 10; 
+            position: relative;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--c);
+        }
+        
+        input { 
+            background: 0; border: 0; color: var(--c); font: inherit; 
+            text-align: center; border-bottom: 2px solid var(--c); 
+            outline: 0; width: 80%; max-width: 300px;
+        }
+        
+        button { 
+            background: 0; border: 0; color: var(--c); font: inherit; 
+            cursor: pointer; margin-top: 20px; padding: 10px;
+            text-transform: uppercase;
+        }
+
+        .p {
+            position: absolute; white-space: nowrap; font-size: 10px;
+            animation: a .5s forwards, b 1.5s infinite 1s; opacity: 0;
+            pointer-events: none;
+            text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 0 2px currentColor;
+        }
+
+        #msg { 
+            position: fixed; bottom: 8%; opacity: 0; transition: 2s; 
+            font-size: 18px; text-shadow: 0 0 10px #000, 0 0 5px var(--c); color: #fff; 
+            text-align: center; width: 100%;
+            z-index: 100;
+        }
+
+        @keyframes a { 
+            0% { transform: translate(-50%,-50%) scale(0); opacity: 0; } 
+            100% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 
+        }
+        @keyframes b { 
+            0%, 100% { transform: translate(-50%,-50%) scale(1); } 
+            50% { transform: translate(-50%,-50%) scale(1.05); } 
+        }
+    </style>
+</head>
+<body>
+    <div id="input-container">
+        <input type="text" id="n" placeholder="NAME DE LESBIANA" autocomplete="off">
+        <br><button onclick="start()">SIGUIENTE</button>
+    </div>
+    <div id="msg">ME GUSTA EL PITO</div>
+
+    <script>
+        function start() {
+            const v = document.getElementById('n').value.trim();
+            if (!v) return;
+            document.getElementById('input-container').remove();
+            draw(v);
+        }
+
+        function draw(name) {
+            const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+            const sc = Math.min(cx, cy) / 13;
+            const stepX = 1.4, stepY = 1.0; 
+
+            const heartPoints = [];
+            for (let y = 15; y >= -15; y -= stepY) {
+                for (let x = -17; x <= 17; x += stepX) {
+                    let nx = x/10, ny = -y/10;
+                    if (Math.pow(nx*nx + ny*ny - 1, 3) - (nx*nx * ny*ny*ny) <= 0) {
+                        heartPoints.push({x: x * sc, y: y * sc});
+                    }
+                }
+            }
+
+            heartPoints.forEach((p, i) => {
+                setTimeout(() => {
+                    const s = document.createElement('span');
+                    s.className = 'p';
+                    s.textContent = name;
+                    // Ajustamos el color para que sea un rosa/rojo más brillante sobre el fondo
+                    const color = `hsl(${340 + (p.y/20)}, 100%, 70%)`;
+                    s.style.cssText = `left:${cx + p.x}px; top:${cy + p.y}px; color:${color}; transform:translate(-50%,-50%)`;
+                    document.body.appendChild(s);
+                    
+                    if (i === heartPoints.length - 1) {
+                        setTimeout(() => document.getElementById('msg').style.opacity = 1, 500);
+                    }
+                }, i * 4);
+            });
+        }
+    </script>
+</body>
+</html>
